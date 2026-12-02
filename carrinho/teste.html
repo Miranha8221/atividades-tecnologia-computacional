@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    p{
+      display: inline;
+    }
+  </style>
+</head>
+<body>
+  <label for="prod">Produto:</label><br>
+  <input id="prod" type="text">
+  <button>Cadastrar</button>
+  <div id="lista">
+
+  </div>
+  <script>
+    
+    const bt = document.querySelector("button");
+    const div = document.getElementsByTagName("div")[0];
+    
+     bt.addEventListener("click", function(){
+        const nome = document.getElementById("prod").value;  
+        let divNova = document.createElement("div");
+       
+        let p = document.createElement("p");
+        p.innerHTML = nome;
+        document.getElementById("prod").value = "";
+        let btNovo = document.createElement("button");
+        btNovo.innerText = "Comprado";
+        btNovo.addEventListener("click", function(){
+           if(btNovo.style.background !== "lightgreen")
+             btNovo.style.background = "lightgreen";
+            else
+              btNovo.style.background = "lightgray";
+        });
+        let btExc = document.createElement("button");
+        btExc.innerText = "Excluir";
+        divNova.append(p,btNovo,btExc);
+        div.appendChild(divNova);
+        btExc.addEventListener("click", function(){
+           divNova.remove();
+        });
+     });
+    
+  </script>
+</body>
+</html>
